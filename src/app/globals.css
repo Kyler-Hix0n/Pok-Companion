@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f5f6f8;
+  --foreground: #16181d;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --border: #e3e5ea;
+  --accent: #e3350d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f1115;
+    --foreground: #e8eaee;
+    --card: #181b21;
+    --muted: #9aa1ad;
+    --border: #2a2f38;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .card { @apply rounded-xl border border-border bg-card p-4; }
+  .btn { @apply inline-flex min-h-10 items-center justify-center gap-1 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium active:scale-[0.98] disabled:opacity-50; }
+  .btn-primary { @apply border-transparent bg-accent text-white; }
+  .btn-sm { @apply min-h-8 px-2 py-1 text-xs; }
+  .input { @apply min-h-10 w-full rounded-lg border border-border bg-card px-3 py-2 text-base sm:text-sm; }
+  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-muted; }
+  .chip { @apply inline-flex items-center rounded-full border border-border px-2 py-0.5 text-xs; }
+  .h1 { @apply text-2xl font-bold; }
+  .h2 { @apply text-lg font-semibold; }
+  .muted { @apply text-sm text-muted; }
+  .link { @apply text-accent underline-offset-2 hover:underline; }
+}
